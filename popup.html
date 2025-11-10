@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LinkedIn Notification Filter</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <h1>LinkedIn Notification Filter</h1>
+      <p class="subtitle">Choose which notifications to hide</p>
+    </header>
+
+    <div class="filters-container">
+      <!-- Network Posts -->
+      <div class="filter-section">
+        <h2>Network Activity</h2>
+        <div class="filter-item">
+          <div class="filter-info">
+            <span class="filter-label">Posts from connections</span>
+            <span class="filter-description">Direct posts from your network</span>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="filter-network-posts" data-filter="network-posts">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="filter-item">
+          <div class="filter-info">
+            <span class="filter-label">Comments by connections</span>
+            <span class="filter-description">When connections comment on posts</span>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="filter-network-comments" data-filter="network-comments">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="filter-item">
+          <div class="filter-info">
+            <span class="filter-label">Trending in your network</span>
+            <span class="filter-description">Popular topics among connections</span>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="filter-trending-network" data-filter="trending-network">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Suggested Content -->
+      <div class="filter-section">
+        <h2>Suggested Content</h2>
+        <div class="filter-item">
+          <div class="filter-info">
+            <span class="filter-label">Suggested posts</span>
+            <span class="filter-description">Content you may be interested in</span>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="filter-suggested-posts" data-filter="suggested-posts">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="filter-item">
+          <div class="filter-info">
+            <span class="filter-label">Suggested posts (activity)</span>
+            <span class="filter-description">Posts from people you don't follow</span>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="filter-suggested-posts-activity" data-filter="suggested-posts-activity">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="filter-item">
+          <div class="filter-info">
+            <span class="filter-label">Connection suggestions</span>
+            <span class="filter-description">People you may know</span>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="filter-connection-suggestions" data-filter="connection-suggestions">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="filter-item">
+          <div class="filter-info">
+            <span class="filter-label">Page suggestions</span>
+            <span class="filter-description">Companies/pages to follow</span>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="filter-page-suggestions" data-filter="page-suggestions">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="filter-item">
+          <div class="filter-info">
+            <span class="filter-label">Search-based suggestions</span>
+            <span class="filter-description">Based on your recent searches</span>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="filter-search-based-suggestions" data-filter="search-based-suggestions">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Company & Pages -->
+      <div class="filter-section">
+        <h2>Company & Pages</h2>
+        <div class="filter-item">
+          <div class="filter-info">
+            <span class="filter-label">Posts from followed companies</span>
+            <span class="filter-description">Updates from company pages</span>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="filter-company-posts" data-filter="company-posts">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="filter-item">
+          <div class="filter-info">
+            <span class="filter-label">Trending from company employees</span>
+            <span class="filter-description">Popular posts from employees</span>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="filter-company-trending" data-filter="company-trending">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="filter-item">
+          <div class="filter-info">
+            <span class="filter-label">Company page analytics</span>
+            <span class="filter-description">Performance metrics</span>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="filter-company-analytics" data-filter="company-analytics">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- News & Media -->
+      <div class="filter-section">
+        <h2>News & Media</h2>
+        <div class="filter-item">
+          <div class="filter-info">
+            <span class="filter-label">LinkedIn News</span>
+            <span class="filter-description">Daily rundown and news articles</span>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="filter-linkedin-news" data-filter="linkedin-news">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="filter-item">
+          <div class="filter-info">
+            <span class="filter-label">News feed updates</span>
+            <span class="filter-description">Generic news updates from feed</span>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="filter-news-feed-updates" data-filter="news-feed-updates">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="filter-item">
+          <div class="filter-info">
+            <span class="filter-label">News articles</span>
+            <span class="filter-description">Suggested news articles</span>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="filter-news-articles" data-filter="news-articles">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="filter-item">
+          <div class="filter-info">
+            <span class="filter-label">Live videos</span>
+            <span class="filter-description">Live broadcast notifications</span>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="filter-live-videos" data-filter="live-videos">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="filter-item">
+          <div class="filter-info">
+            <span class="filter-label">Live events</span>
+            <span class="filter-description">Scheduled live events</span>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="filter-live-events" data-filter="live-events">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="filter-item">
+          <div class="filter-info">
+            <span class="filter-label">Newsletters & articles</span>
+            <span class="filter-description">Creator content you follow</span>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="filter-newsletters" data-filter="newsletters">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Jobs & Career -->
+      <div class="filter-section">
+        <h2>Jobs & Career</h2>
+        <div class="filter-item">
+          <div class="filter-info">
+            <span class="filter-label">Job recommendations</span>
+            <span class="filter-description">Suggested job collections</span>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="filter-job-recommendations" data-filter="job-recommendations">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Analytics -->
+      <div class="filter-section">
+        <h2>Your Analytics</h2>
+        <div class="filter-item">
+          <div class="filter-info">
+            <span class="filter-label">Profile analytics</span>
+            <span class="filter-description">Views, appearances, impressions</span>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="filter-profile-analytics" data-filter="profile-analytics">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Other -->
+      <div class="filter-section">
+        <h2>Other</h2>
+        <div class="filter-item">
+          <div class="filter-info">
+            <span class="filter-label">New followers</span>
+            <span class="filter-description">Someone followed you</span>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="filter-new-followers" data-filter="new-followers">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="filter-item">
+          <div class="filter-info">
+            <span class="filter-label">Birthdays</span>
+            <span class="filter-description">Birthday reminders</span>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="filter-birthdays" data-filter="birthdays">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="filter-item">
+          <div class="filter-info">
+            <span class="filter-label">Games & puzzles</span>
+            <span class="filter-description">LinkedIn games notifications</span>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="filter-games" data-filter="games">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div class="footer-content">
+        <div class="stats" id="stats">0 filters active</div>
+        <button id="reset-btn" class="reset-btn">Reset All</button>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+
+</html>
